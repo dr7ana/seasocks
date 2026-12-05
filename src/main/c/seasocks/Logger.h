@@ -131,7 +131,7 @@ inline void prepend_location([[maybe_unused]] std::ostringstream& os, [[maybe_un
 
 template <typename LoggerPtr, typename... Args>
 struct Debug {
-    explicit Debug(LoggerPtr logger, Args&&... args, const detail::source_location& loc = detail::source_location::current()) {
+    explicit Debug(const LoggerPtr& logger, Args&&... args, const detail::source_location& loc = detail::source_location::current()) {
         static_assert(detail::logger_ptr_type<LoggerPtr>);
         std::ostringstream os_;
         detail::prepend_location(os_, loc);
@@ -142,7 +142,7 @@ struct Debug {
 
 template <typename LoggerPtr, typename... Args>
 struct Access {
-    explicit Access(LoggerPtr logger, Args&&... args, const detail::source_location& loc = detail::source_location::current()) {
+    explicit Access(const LoggerPtr& logger, Args&&... args, const detail::source_location& loc = detail::source_location::current()) {
         static_assert(detail::logger_ptr_type<LoggerPtr>);
         std::ostringstream os_;
         detail::prepend_location(os_, loc);
@@ -153,7 +153,7 @@ struct Access {
 
 template <typename LoggerPtr, typename... Args>
 struct Info {
-    explicit Info(LoggerPtr logger, Args&&... args, const detail::source_location& loc = detail::source_location::current()) {
+    explicit Info(const LoggerPtr& logger, Args&&... args, const detail::source_location& loc = detail::source_location::current()) {
         static_assert(detail::logger_ptr_type<LoggerPtr>);
         std::ostringstream os_;
         detail::prepend_location(os_, loc);
@@ -164,7 +164,7 @@ struct Info {
 
 template <typename LoggerPtr, typename... Args>
 struct Warning {
-    explicit Warning(LoggerPtr logger, Args&&... args, const detail::source_location& loc = detail::source_location::current()) {
+    explicit Warning(const LoggerPtr& logger, Args&&... args, const detail::source_location& loc = detail::source_location::current()) {
         static_assert(detail::logger_ptr_type<LoggerPtr>);
         std::ostringstream os_;
         detail::prepend_location(os_, loc);
@@ -175,7 +175,7 @@ struct Warning {
 
 template <typename LoggerPtr, typename... Args>
 struct Error {
-    explicit Error(LoggerPtr logger, Args&&... args, const detail::source_location& loc = detail::source_location::current()) {
+    explicit Error(const LoggerPtr& logger, Args&&... args, const detail::source_location& loc = detail::source_location::current()) {
         static_assert(detail::logger_ptr_type<LoggerPtr>);
         std::ostringstream os_;
         detail::prepend_location(os_, loc);
@@ -186,7 +186,7 @@ struct Error {
 
 template <typename LoggerPtr, typename... Args>
 struct Severe {
-    explicit Severe(LoggerPtr logger, Args&&... args, const detail::source_location& loc = detail::source_location::current()) {
+    explicit Severe(const LoggerPtr& logger, Args&&... args, const detail::source_location& loc = detail::source_location::current()) {
         static_assert(detail::logger_ptr_type<LoggerPtr>);
         std::ostringstream os_;
         detail::prepend_location(os_, loc);

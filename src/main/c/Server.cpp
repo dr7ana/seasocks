@@ -258,7 +258,7 @@ bool Server::makeNonBlocking(NativeSocketType fd) const {
 #else
     u_long yp = yesPlease;
     if (ioctl(fd, FIONBIO, &yp) != 0) {
-        sealog::ERROR(_logger, "Unable to make FD non-blocking: ", getLastError());
+        sealog::Error(_logger, "Unable to make FD non-blocking: ", getLastError());
         return false;
     }
     return true;
@@ -745,7 +745,7 @@ void Server::execute(std::function<void()> toExecute) {
 #else
     BOOL set = SetEvent(_eventFd);
     if (set == FALSE) {
-        sealog::ERROR(_logger, "Unable to post a wake event: ", GetLastError());
+        sealog::Error(_logger, "Unable to post a wake event: ", GetLastError());
     }
 #endif
 }
