@@ -524,11 +524,11 @@ void Server::checkAndDispatchEpoll(int epollMillis) {
         delete connection;
 
         if (_listenPaused) {
-            LS_ERROR(_logger, "A connection has been closed and fds are available again, continue poll for _listenSock");
+            LS::ERROR(_logger, "A connection has been closed and fds are available again, continue poll for _listenSock");
             _listenPaused = false;
             epoll_event event = {EPOLLIN, {this}};
             if (epoll_ctl(_epollFd, EPOLL_CTL_ADD, _listenSock, &event) == -1) {
-                LS_ERROR(_logger, "Unable to add listen socket to epoll: " << getLastError());
+                LS::ERROR(_logger, "Unable to add listen socket to epoll: ", getLastError());
                 return;
             }
         }
@@ -698,7 +698,7 @@ void Server::addWebSocketHandler(const char* endpoint, std::shared_ptr<WebSocket
                                  bool allowCrossOriginRequests) {
     std::string path = endpoint;
     if (path.empty() || path[0] != '/') {
-        LS_WARNING(_logger, "WebSocket endpoint '" << path << "' lacks a leading '/'; registering it as '/" << path << "'");
+        LS::WARNING(_logger, "WebSocket endpoint '", path, "' lacks a leading '/'; registering it as '/", path, "'");
         path.insert(path.begin(), '/');
     }
     _webSocketHandlerMap[path] = {handler, allowCrossOriginRequests};
@@ -793,10 +793,10 @@ void Server::setPerMessageDeflateEnabled(bool enabled) {
 
 void Server::setHttpCompressionEnabled(bool enabled) {
     if (!Config::deflateEnabled) {
-        LS_ERROR(_logger, "Ignoring request to enable HTTP compression as Seasocks was compiled without support");
+        LS::ERROR(_logger, "Ignoring request to enable HTTP compression as Seasocks was compiled without support");
         return;
     }
-    LS_INFO(_logger, "Setting HTTP compression to " << (enabled ? "enabled" : "disabled"));
+    LS::INFO(_logger, "Setting HTTP compression to ", (enabled ? "enabled" : "disabled"));
     _httpCompressionEnabled = enabled;
 }
 
