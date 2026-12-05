@@ -573,11 +573,11 @@ void Connection::pickProtocol() {
     sealog::Debug(_logger, "Requested protocols:");
     std::transform(protocols.begin(), protocols.end(), protocols.begin(), trimWhitespace);
     for (auto&& p : protocols) {
-        sealog::Debug(_logger, "  " + p);
+        sealog::Debug(_logger, "  ", p);
     }
     auto choice = _webSocketHandler->chooseProtocol(protocols);
     if (choice >= 0 && choice < static_cast<ssize_t>(protocols.size())) {
-        sealog::Debug(_logger, "Chose protocol " + protocols[choice]);
+        sealog::Debug(_logger, "Chose protocol ", protocols[choice]);
         bufferLine(protocolHeader + ": " + protocols[choice]);
     }
 }
