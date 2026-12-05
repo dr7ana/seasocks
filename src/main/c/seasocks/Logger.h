@@ -84,7 +84,7 @@ public:
 
 } // namespace seasocks
 
-namespace LS {
+namespace sealog {
 
 namespace detail {
 
