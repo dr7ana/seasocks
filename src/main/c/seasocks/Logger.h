@@ -29,13 +29,13 @@
 #include <version>
 #endif
 
-#define HAS_SLOC true
 #ifdef __cpp_lib_source_location
+#define HAS_SLOC true
 #include <source_location>
 #elif __has_include(<experimental/source_location>)
+#define HAS_SLOC true
 #include <experimental/source_location>
 #else
-#undef HAS_SLOC
 #define HAS_SLOC false
 #endif
 
@@ -130,19 +130,8 @@ inline void prepend_location([[maybe_unused]] std::ostringstream& os, [[maybe_un
 }
 
 template <typename LoggerPtr, typename... Args>
-struct LOG {
-    explicit LOG(LoggerPtr logger, seasocks::Logger::Level level, Args&&... args, const detail::source_location& loc = detail::source_location::current()) {
-        static_assert(detail::logger_ptr_type<LoggerPtr>);
-        std::ostringstream os_;
-        detail::prepend_location(os_, loc);
-        (os_ << ... << std::forward<Args>(args));
-        logger->log(level, os_.str().c_str());
-    }
-};
-
-template <typename LoggerPtr, typename... Args>
-struct DEBUG {
-    explicit DEBUG(LoggerPtr logger, Args&&... args, const detail::source_location& loc = detail::source_location::current()) {
+struct Debug {
+    explicit Debug(LoggerPtr logger, Args&&... args, const detail::source_location& loc = detail::source_location::current()) {
         static_assert(detail::logger_ptr_type<LoggerPtr>);
         std::ostringstream os_;
         detail::prepend_location(os_, loc);
@@ -152,8 +141,8 @@ struct DEBUG {
 };
 
 template <typename LoggerPtr, typename... Args>
-struct ACCESS {
-    explicit ACCESS(LoggerPtr logger, Args&&... args, const detail::source_location& loc = detail::source_location::current()) {
+struct Access {
+    explicit Access(LoggerPtr logger, Args&&... args, const detail::source_location& loc = detail::source_location::current()) {
         static_assert(detail::logger_ptr_type<LoggerPtr>);
         std::ostringstream os_;
         detail::prepend_location(os_, loc);
@@ -163,8 +152,8 @@ struct ACCESS {
 };
 
 template <typename LoggerPtr, typename... Args>
-struct INFO {
-    explicit INFO(LoggerPtr logger, Args&&... args, const detail::source_location& loc = detail::source_location::current()) {
+struct Info {
+    explicit Info(LoggerPtr logger, Args&&... args, const detail::source_location& loc = detail::source_location::current()) {
         static_assert(detail::logger_ptr_type<LoggerPtr>);
         std::ostringstream os_;
         detail::prepend_location(os_, loc);
@@ -174,8 +163,8 @@ struct INFO {
 };
 
 template <typename LoggerPtr, typename... Args>
-struct WARNING {
-    explicit WARNING(LoggerPtr logger, Args&&... args, const detail::source_location& loc = detail::source_location::current()) {
+struct Warning {
+    explicit Warning(LoggerPtr logger, Args&&... args, const detail::source_location& loc = detail::source_location::current()) {
         static_assert(detail::logger_ptr_type<LoggerPtr>);
         std::ostringstream os_;
         detail::prepend_location(os_, loc);
@@ -185,8 +174,8 @@ struct WARNING {
 };
 
 template <typename LoggerPtr, typename... Args>
-struct ERROR {
-    explicit ERROR(LoggerPtr logger, Args&&... args, const detail::source_location& loc = detail::source_location::current()) {
+struct Error {
+    explicit Error(LoggerPtr logger, Args&&... args, const detail::source_location& loc = detail::source_location::current()) {
         static_assert(detail::logger_ptr_type<LoggerPtr>);
         std::ostringstream os_;
         detail::prepend_location(os_, loc);
@@ -196,8 +185,8 @@ struct ERROR {
 };
 
 template <typename LoggerPtr, typename... Args>
-struct SEVERE {
-    explicit SEVERE(LoggerPtr logger, Args&&... args, const detail::source_location& loc = detail::source_location::current()) {
+struct Severe {
+    explicit Severe(LoggerPtr logger, Args&&... args, const detail::source_location& loc = detail::source_location::current()) {
         static_assert(detail::logger_ptr_type<LoggerPtr>);
         std::ostringstream os_;
         detail::prepend_location(os_, loc);
@@ -209,23 +198,20 @@ struct SEVERE {
 
 // Deduction guides
 template <typename LoggerPtr, typename... Args>
-LOG(LoggerPtr, seasocks::Logger::Level, Args&&...) -> LOG<LoggerPtr, Args...>;
+Debug(LoggerPtr, Args&&...) -> Debug<LoggerPtr, Args...>;
 
 template <typename LoggerPtr, typename... Args>
-DEBUG(LoggerPtr, Args&&...) -> DEBUG<LoggerPtr, Args...>;
+Access(LoggerPtr, Args&&...) -> Access<LoggerPtr, Args...>;
 
 template <typename LoggerPtr, typename... Args>
-ACCESS(LoggerPtr, Args&&...) -> ACCESS<LoggerPtr, Args...>;
+Info(LoggerPtr, Args&&...) -> Info<LoggerPtr, Args...>;
 
 template <typename LoggerPtr, typename... Args>
-INFO(LoggerPtr, Args&&...) -> INFO<LoggerPtr, Args...>;
+Warning(LoggerPtr, Args&&...) -> Warning<LoggerPtr, Args...>;
 
 template <typename LoggerPtr, typename... Args>
-WARNING(LoggerPtr, Args&&...) -> WARNING<LoggerPtr, Args...>;
+Error(LoggerPtr, Args&&...) -> Error<LoggerPtr, Args...>;
 
 template <typename LoggerPtr, typename... Args>
-ERROR(LoggerPtr, Args&&...) -> ERROR<LoggerPtr, Args...>;
-
-template <typename LoggerPtr, typename... Args>
-SEVERE(LoggerPtr, Args&&...) -> SEVERE<LoggerPtr, Args...>;
+Severe(LoggerPtr, Args&&...) -> Severe<LoggerPtr, Args...>;
 }
